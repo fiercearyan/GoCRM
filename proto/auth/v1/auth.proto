@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+// AuthService is the synchronous (gRPC) contract other services and the API
+// gateway use to authorize requests without sharing the auth database.
+package gocrm.auth.v1;
+
+option go_package = "github.com/gocrm/services/auth/internal/grpcserver/genpb/authv1;authv1";
+
+service AuthService {
+  // ValidateToken verifies an access token and returns its identity claims.
+  rpc ValidateToken(ValidateTokenRequest) returns (ValidateTokenResponse);
+
+  // GetUserPermissions returns a user's effective permission codes.
+  rpc GetUserPermissions(GetUserPermissionsRequest) returns (PermissionsResponse);
+
+  // GetUser returns a public projection of a user.
+  rpc GetUser(GetUserRequest) returns (User);
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenResponse {
+  bool valid = 1;
+  string user_id = 2;
+  string organization_id = 3;
+  repeated string permissions = 4;
+}
+
+message GetUserPermissionsRequest {
+  string user_id = 1;
+}
+
+message PermissionsResponse {
+  repeated string codes = 1;
+}
+
+message GetUserRequest {
+  string organization_id = 1;
+  string user_id = 2;
+}
+
+message User {
+  string id = 1;
+  string organization_id = 2;
+  string email = 3;
+  string first_name = 4;
+  string last_name = 5;
+  string status = 6;
+}

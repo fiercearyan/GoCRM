@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+// Common event envelope mirrored from pkg/kafka.Event. Events are transported
+// as JSON on Kafka today; this proto documents the canonical shape and enables
+// a future switch to protobuf serialization without changing the contract.
+package gocrm.common.v1;
+
+option go_package = "github.com/gocrm/proto/common/v1;commonv1";
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+message Event {
+  string event_id = 1;
+  string event_type = 2;
+  google.protobuf.Timestamp timestamp = 3;
+  string source = 4;
+  int32 version = 5;
+  string tenant_id = 6;
+  string actor_id = 7;
+  string trace_id = 8;
+  google.protobuf.Struct payload = 9;
+}

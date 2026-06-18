@@ -1,0 +1,31 @@
+# Non-secret configuration for the Auth service.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-config
+  namespace: gocrm
+data:
+  AUTH_HTTP_ADDR: ":8081"
+  AUTH_GRPC_ADDR: ":9091"
+  REDIS_ADDR: "redis:6379"
+  KAFKA_BROKERS: "kafka:9092"
+  JWT_ISSUER: "gocrm-auth"
+  JWT_ACCESS_TTL: "15m"
+  JWT_REFRESH_TTL: "720h"
+  CORS_ALLOWED_ORIGINS: "https://app.gocrm.example"
+  RATE_LIMIT_LOGIN_PER_MIN: "10"
+  LOG_LEVEL: "info"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "otel-collector:4318"
+---
+# Secret TEMPLATE. Do NOT commit real values. In production, manage these with a
+# sealed-secrets controller, External Secrets Operator, or your cloud secret
+# manager — never plaintext in git. Values below are placeholders.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: auth-secrets
+  namespace: gocrm
+type: Opaque
+stringData:
+  DATABASE_URL: "postgres://gocrm:CHANGE_ME@postgres:5432/gocrm_auth?sslmode=require"
+  JWT_SIGNING_KEY: "CHANGE_ME_TO_A_LONG_RANDOM_SECRET"

@@ -1,0 +1,63 @@
+# DEV-ONLY in-cluster infrastructure (Postgres + Redis) for quick trials.
+# Production should use managed Postgres/Redis and a Kafka operator (e.g.
+# Strimzi) rather than these single-replica, ephemeral manifests.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  namespace: gocrm
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: postgres }
+  template:
+    metadata:
+      labels: { app: postgres }
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports: [{ containerPort: 5432 }]
+          env:
+            - { name: POSTGRES_USER, value: gocrm }
+            - { name: POSTGRES_PASSWORD, value: gocrm_dev_password }
+            - { name: POSTGRES_DB, value: gocrm_auth }
+          readinessProbe:
+            exec: { command: ["pg_isready", "-U", "gocrm"] }
+            initialDelaySeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: gocrm
+spec:
+  selector: { app: postgres }
+  ports: [{ port: 5432, targetPort: 5432 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: gocrm
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: redis }
+  template:
+    metadata:
+      labels: { app: redis }
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports: [{ containerPort: 6379 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: gocrm
+spec:
+  selector: { app: redis }
+  ports: [{ port: 6379, targetPort: 6379 }]

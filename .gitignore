@@ -1,0 +1,21 @@
+# Binaries & build output
+/bin/
+/out/
+*.exe
+*.test
+
+# Coverage
+coverage.out
+coverage.html
+
+# Generated protobuf (run `make proto` to regenerate)
+**/genpb/
+
+# Env & secrets — never commit
+.env
+*.local
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

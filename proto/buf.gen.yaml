@@ -1,0 +1,14 @@
+version: v2
+# `out: ..` is the repo root (relative to this file in proto/).
+# `module=github.com/gocrm` strips that prefix from each go_package so files
+# land at the import path, e.g. services/auth/internal/grpcserver/genpb/authv1.
+plugins:
+  - remote: buf.build/protocolbuffers/go
+    out: ..
+    opt:
+      - module=github.com/gocrm
+  - remote: buf.build/grpc/go
+    out: ..
+    opt:
+      - module=github.com/gocrm
+      - require_unimplemented_servers=true

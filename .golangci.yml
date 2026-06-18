@@ -1,0 +1,23 @@
+run:
+  timeout: 5m
+
+linters:
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - gofmt
+    - goimports
+    - gosec
+    - revive
+    - misspell
+
+issues:
+  exclude-rules:
+    # Test files may use the plain hasher and ignore some errors deliberately.
+    - path: _test\.go
+      linters:
+        - gosec
+        - errcheck
